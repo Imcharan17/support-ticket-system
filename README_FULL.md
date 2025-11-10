@@ -1,0 +1,1 @@
+Full Support Ticket System package. Instructions: edit backend/src/main/resources/application.properties for DB credentials or use docker-compose. Then run docker-compose up --build. Frontend: cd frontend && npm install && npm run dev

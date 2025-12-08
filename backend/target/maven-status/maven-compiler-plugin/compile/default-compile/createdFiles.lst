@@ -1,0 +1,14 @@
+com\example\support_ticket_system\config\SecurityConfig.class
+com\example\support_ticket_system\SupportTicketSystemApplication.class
+com\example\support_ticket_system\controllers\TicketController.class
+com\example\support_ticket_system\config\CorsConfig$1.class
+com\example\support_ticket_system\config\JwtFilter.class
+com\example\support_ticket_system\controllers\AuthController.class
+com\example\support_ticket_system\repository\TicketRepository.class
+com\example\support_ticket_system\config\JwtUtil.class
+com\example\support_ticket_system\controllers\AdminController.class
+com\example\support_ticket_system\models\User.class
+com\example\support_ticket_system\service\EmailService.class
+com\example\support_ticket_system\config\CorsConfig.class
+com\example\support_ticket_system\models\Ticket.class
+com\example\support_ticket_system\repository\UserRepository.class

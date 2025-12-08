@@ -1,18 +1,51 @@
-import React, {useState} from 'react';
-import api from '../utils/api';
-export default function Register(){
-  const [name,setName]=useState(''); const [email,setEmail]=useState(''); const [password,setPassword]=useState('');
-  const submit=async(e)=>{e.preventDefault();
-    try{ await api.post('/api/auth/register',{name,email,password}); alert('Registered. Login now.'); window.location.href='/login'; }
-    catch(e){ alert(e.response?.data || e.message); }
+import { useState } from "react";
+import api from "../utils/api";
+
+export default function Register() {
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    password: ""
+  });
+
+  const submit = async (e) => {
+    e.preventDefault();
+
+    try {
+      await api.post("/auth/register", form);
+      alert("Registered successfully!");
+      window.location.href = "/login";
+    } catch (err) {
+      alert("Registration failed!");
+    }
   };
-  return (<div className="min-h-screen flex items-center justify-center bg-gray-50">
-    <form onSubmit={submit} className="w-full max-w-md bg-white p-6 rounded shadow">
-      <h2 className="text-2xl mb-4">Register</h2>
-      <input className="w-full p-2 border rounded mb-2" placeholder="Name" value={name} onChange={e=>setName(e.target.value)} />
-      <input className="w-full p-2 border rounded mb-2" placeholder="Email" value={email} onChange={e=>setEmail(e.target.value)} />
-      <input className="w-full p-2 border rounded mb-2" placeholder="Password" type="password" value={password} onChange={e=>setPassword(e.target.value)} />
-      <button className="w-full py-2 bg-green-600 text-white rounded">Register</button>
-    </form>
-  </div>);
+
+  return (
+    <div className="flex items-center justify-center h-screen">
+      <form className="bg-white p-6 rounded shadow w-96" onSubmit={submit}>
+        <h2 className="text-2xl font-bold mb-4 text-center">Register</h2>
+
+        <input
+          className="border p-2 w-full mb-3"
+          placeholder="Name"
+          onChange={(e) => setForm({ ...form, name: e.target.value })}
+        />
+
+        <input
+          className="border p-2 w-full mb-3"
+          placeholder="Email"
+          onChange={(e) => setForm({ ...form, email: e.target.value })}
+        />
+
+        <input
+          type="password"
+          className="border p-2 w-full mb-3"
+          placeholder="Password"
+          onChange={(e) => setForm({ ...form, password: e.target.value })}
+        />
+
+        <button className="bg-blue-600 text-white p-2 w-full rounded">Register</button>
+      </form>
+    </div>
+  );
 }
